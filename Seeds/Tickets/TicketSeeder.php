@@ -38,7 +38,7 @@ class TicketSeeder extends Seeder
             'department_email_id' => DepartmentEmail::where('address', 'support@acmeltd.com')->firstOrFail()->id,
             'brand_id'    => Brand::where('name', 'SupportPal')->firstOrFail()->id,
             'channel_id'  => Channel::where('name', 'Web')->firstOrFail()->id,
-            'user_id'     => User::where('email', 'joe@bloggs.corp')->firstOrFail()->id,
+            'user_id'     => User::where('email', 'user@demo.com')->firstOrFail()->id,
             'status_id'   => Status::where('name', 'Open')->firstOrFail()->id,
             'priority_id' => Priority::where('name', 'Medium')->firstOrFail()->id,
             'sla_plan_id' => SlaPlan::where('name', 'Technical Support')->firstOrFail()->id,
@@ -98,7 +98,7 @@ class TicketSeeder extends Seeder
             'department_email_id' => DepartmentEmail::where('address', 'billing@acmeltd.com')->firstOrFail()->id,
             'brand_id'    => Brand::where('name', 'SupportPal')->firstOrFail()->id,
             'channel_id'  => Channel::where('name', 'API')->firstOrFail()->id,
-            'user_id'     => User::where('email', 'joe@bloggs.corp')->firstOrFail()->id,
+            'user_id'     => User::where('email', 'jane.mason@acme.corp')->firstOrFail()->id,
             'status_id'   => Status::where('name', 'Closed')->firstOrFail()->id,
             'priority_id' => Priority::where('name', 'High')->firstOrFail()->id,
             'sla_plan_id' => null,
@@ -118,7 +118,7 @@ class TicketSeeder extends Seeder
             'department_email_id' => DepartmentEmail::where('address', 'support@acmeltd.com')->firstOrFail()->id,
             'brand_id'    => Brand::where('name', 'SupportPal')->firstOrFail()->id,
             'channel_id'  => Channel::where('name', 'Web')->firstOrFail()->id,
-            'user_id'     => User::where('email', 'joe@bloggs.corp')->firstOrFail()->id,
+            'user_id'     => User::where('email', 'user@demo.com')->firstOrFail()->id,
             'status_id'   => Status::where('name', 'Awaiting Reply')->firstOrFail()->id,
             'priority_id' => Priority::where('name', 'Medium')->firstOrFail()->id,
             'sla_plan_id' => SlaPlan::where('name', 'Technical Support')->firstOrFail()->id,
@@ -152,13 +152,33 @@ class TicketSeeder extends Seeder
             'updated_at'  => $time - 100,
         ]);
 
+        $ticket7 = DB::table('ticket')->insertGetId([
+            'number'      => '3820174',
+            'department_id' => Department::where('name', 'Support')->firstOrFail()->id,
+            'department_email_id' => DepartmentEmail::where('address', 'support@acmeltd.com')->firstOrFail()->id,
+            'brand_id'    => Brand::where('name', 'SupportPal')->firstOrFail()->id,
+            'channel_id'  => Channel::where('name', 'Web')->firstOrFail()->id,
+            'user_id'     => User::where('email', 'jane.mason@acme.corp')->firstOrFail()->id,
+            'status_id'   => Status::where('name', 'Open')->firstOrFail()->id,
+            'priority_id' => Priority::where('name', 'Medium')->firstOrFail()->id,
+            'sla_plan_id' => SlaPlan::where('name', 'Technical Support')->firstOrFail()->id,
+            'subject'     => 'Upgrading to the latest version',
+            'due_time'    => $time + 43200,
+            'internal'    => 0,
+            'locked'      => 0,
+            'has_draft'   => 0,
+            'last_reply_time' => $time - 1200,
+            'created_at'  => $time - 14400,
+            'updated_at'  => $time - 1200,
+        ]);
+
         // Insert messages
         DB::table('ticket_message')->insert([
             [
                 'ticket_id'   => $ticket1,
                 'channel_id'  => Channel::where('name', 'Web')->firstOrFail()->id,
-                'user_id'     => User::where('email', 'joe@bloggs.corp')->firstOrFail()->id,
-                'user_name'   => User::where('email', 'joe@bloggs.corp')->firstOrFail()->formatted_name,
+                'user_id'     => User::where('email', 'user@demo.com')->firstOrFail()->id,
+                'user_name'   => User::where('email', 'user@demo.com')->firstOrFail()->formatted_name,
                 'user_ip_address' => inet_pton('81.8.12.192'),
                 'by'          => 1,
                 'type'        => 0,
@@ -379,6 +399,51 @@ class TicketSeeder extends Seeder
                 'created_at'  => $time - 100,
                 'updated_at'  => $time - 100
             ],
+            [
+                'ticket_id'   => $ticket7,
+                'channel_id'  => Channel::where('name', 'Web')->firstOrFail()->id,
+                'user_id'     => User::where('email', 'jane.mason@acme.corp')->firstOrFail()->id,
+                'user_name'   => User::where('email', 'jane.mason@acme.corp')->firstOrFail()->formatted_name,
+                'user_ip_address' => inet_pton('81.8.12.192'),
+                'by'          => 1,
+                'type'        => 0,
+                'excerpt'     => 'Hello, We are currently running version 2.0.2 and would like to upgrade to the latest release.',
+                'text'        => $text = 'Hello,<br /><br />We are currently running version 2.0.2 and would like to upgrade to the latest release. We have made some changes to our frontend template, will these be lost when we upgrade?<br /><br />Thanks,<br />Jane',
+                'purified_text' => $text,
+                'is_draft'    => 0,
+                'created_at'  => $time - 14400,
+                'updated_at'  => $time - 14400
+            ],
+            [
+                'ticket_id'   => $ticket7,
+                'channel_id'  => Channel::where('name', 'Web')->firstOrFail()->id,
+                'user_id'     => User::operator()->firstOrFail()->id,
+                'user_name'   => User::operator()->firstOrFail()->formatted_name,
+                'user_ip_address' => inet_pton('81.8.12.192'),
+                'by'          => 0,
+                'type'        => 0,
+                'excerpt'     => 'Hi Jane, Changes made in a custom template are kept when you upgrade, as only the default',
+                'text'        => $text = 'Hi Jane,<br /><br />Changes made in a custom template are kept when you upgrade, as only the default template files are replaced. We would still recommend taking a backup of your files and database first, then following the upgrade guide in our documentation.<br /><br />-----<br />Best Regards,<br /><br />John Doe<br /><strong>Demo</strong>',
+                'purified_text' => $text,
+                'is_draft'    => 0,
+                'created_at'  => $time - 9600,
+                'updated_at'  => $time - 9600
+            ],
+            [
+                'ticket_id'   => $ticket7,
+                'channel_id'  => Channel::where('name', 'Web')->firstOrFail()->id,
+                'user_id'     => User::where('email', 'jane.mason@acme.corp')->firstOrFail()->id,
+                'user_name'   => User::where('email', 'jane.mason@acme.corp')->firstOrFail()->formatted_name,
+                'user_ip_address' => inet_pton('81.8.12.192'),
+                'by'          => 1,
+                'type'        => 0,
+                'excerpt'     => 'Thanks John, the upgrade went through but we are now seeing a warning on the dashboard',
+                'text'        => $text = 'Thanks John, the upgrade went through but we are now seeing a warning on the dashboard that the cron job has not run in the last hour. Is there anything we need to change after upgrading?<br /><br />Jane',
+                'purified_text' => $text,
+                'is_draft'    => 0,
+                'created_at'  => $time - 1200,
+                'updated_at'  => $time - 1200
+            ],
         ]);
 
         // Insert custom field values
@@ -415,7 +480,8 @@ class TicketSeeder extends Seeder
 
         // Assign operator to tickets
         DB::table('ticket_operator_membership')->insert([
-            [ 'ticket_id' => $ticket1, 'user_id' => User::operator()->firstOrFail()->id ]
+            [ 'ticket_id' => $ticket1, 'user_id' => User::operator()->firstOrFail()->id ],
+            [ 'ticket_id' => $ticket7, 'user_id' => User::operator()->firstOrFail()->id ],
         ]);
 
         // Assign tags to tickets
@@ -441,8 +507,8 @@ class TicketSeeder extends Seeder
                 'rel_id'        => $ticket1,
                 'rel_route'     => 'ticket.operator.ticket.show',
                 'section'       => 'ticket.ticket',
-                'user_id'       => User::where('email', 'joe@bloggs.corp')->firstOrFail()->id,
-                'user_name'     => User::where('email', 'joe@bloggs.corp')->firstOrFail()->formatted_name,
+                'user_id'       => User::where('email', 'user@demo.com')->firstOrFail()->id,
+                'user_name'     => User::where('email', 'user@demo.com')->firstOrFail()->formatted_name,
                 'event_name'    => 'ticket_opened',
                 'ip'            => inet_pton('81.8.12.192'),
                 'created_at'    => $time - 3600,
@@ -512,7 +578,20 @@ class TicketSeeder extends Seeder
                 'ip'            => inet_pton('81.8.12.192'),
                 'created_at'    => $time - 2804,
                 'updated_at'    => $time - 2804
-            ]
+            ],
+            [
+                'type'          => 2,
+                'rel_name'      => '3820174',
+                'rel_id'        => $ticket7,
+                'rel_route'     => 'ticket.operator.ticket.show',
+                'section'       => 'ticket.ticket',
+                'user_id'       => User::where('email', 'jane.mason@acme.corp')->firstOrFail()->id,
+                'user_name'     => User::where('email', 'jane.mason@acme.corp')->firstOrFail()->formatted_name,
+                'event_name'    => 'ticket_opened',
+                'ip'            => inet_pton('81.8.12.192'),
+                'created_at'    => $time - 14400,
+                'updated_at'    => $time - 14400
+            ],
         ]);
 
         // Insert ticket events (status changes, tags, locking, feedback) along with their timeline entries
