@@ -212,6 +212,26 @@ class TicketSeeder extends Seeder
             'updated_at'  => $time - 900,
         ]);
 
+        $ticket10 = DB::table('ticket')->insertGetId([
+            'number'      => 'SALES-48215',
+            'department_id' => Department::where('name', 'Sales')->firstOrFail()->id,
+            'department_email_id' => DepartmentEmail::where('address', 'sales@acmeltd.com')->firstOrFail()->id,
+            'brand_id'    => Brand::where('name', 'SupportPal')->firstOrFail()->id,
+            'channel_id'  => Channel::where('name', 'Email')->firstOrFail()->id,
+            'user_id'     => User::where('email', 'andersonc@myemail.com')->firstOrFail()->id,
+            'status_id'   => Status::where('name', 'Open')->firstOrFail()->id,
+            'priority_id' => Priority::where('name', 'Low')->firstOrFail()->id,
+            'sla_plan_id' => null,
+            'subject'     => 'Installation service',
+            'due_time'    => null,
+            'internal'    => 0,
+            'locked'      => 0,
+            'has_draft'   => 0,
+            'last_reply_time' => $time - 5400,
+            'created_at'  => $time - 5400,
+            'updated_at'  => $time - 5400,
+        ]);
+
         // Insert messages
         DB::table('ticket_message')->insert([
             [
@@ -529,6 +549,21 @@ class TicketSeeder extends Seeder
                 'created_at'  => $time - 900,
                 'updated_at'  => $time - 900
             ],
+            [
+                'ticket_id'   => $ticket10,
+                'channel_id'  => Channel::where('name', 'Email')->firstOrFail()->id,
+                'user_id'     => User::where('email', 'andersonc@myemail.com')->firstOrFail()->id,
+                'user_name'   => User::where('email', 'andersonc@myemail.com')->firstOrFail()->formatted_name,
+                'user_ip_address' => inet_pton('81.8.12.192'),
+                'by'          => 1,
+                'type'        => 0,
+                'excerpt'     => 'Hello, We are interested in purchasing a license but don\'t have anyone in-house',
+                'text'        => $text = 'Hello,<br /><br />We are interested in purchasing a license but don\'t have anyone in-house with server experience. Do you offer an installation service, and if so what does it include and how much does it cost?<br /><br />Kind regards,<br />Clare',
+                'purified_text' => $text,
+                'is_draft'    => 0,
+                'created_at'  => $time - 5400,
+                'updated_at'  => $time - 5400
+            ],
         ]);
 
         // Insert custom field values
@@ -703,6 +738,19 @@ class TicketSeeder extends Seeder
                 'ip'            => inet_pton('81.8.12.192'),
                 'created_at'    => $time - 900,
                 'updated_at'    => $time - 900
+            ],
+            [
+                'type'          => 2,
+                'rel_name'      => 'SALES-48215',
+                'rel_id'        => $ticket10,
+                'rel_route'     => 'ticket.operator.ticket.show',
+                'section'       => 'ticket.ticket',
+                'user_id'       => User::where('email', 'andersonc@myemail.com')->firstOrFail()->id,
+                'user_name'     => User::where('email', 'andersonc@myemail.com')->firstOrFail()->formatted_name,
+                'event_name'    => 'ticket_opened',
+                'ip'            => inet_pton('81.8.12.192'),
+                'created_at'    => $time - 5400,
+                'updated_at'    => $time - 5400
             ],
         ]);
 
