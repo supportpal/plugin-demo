@@ -172,6 +172,26 @@ class TicketSeeder extends Seeder
             'updated_at'  => $time - 1200,
         ]);
 
+        $ticket8 = DB::table('ticket')->insertGetId([
+            'number'      => '6410385',
+            'department_id' => Department::where('name', 'Support')->firstOrFail()->id,
+            'department_email_id' => DepartmentEmail::where('address', 'brandsupport@demo.com')->firstOrFail()->id,
+            'brand_id'    => Brand::where('name', 'Brand Demo')->firstOrFail()->id,
+            'channel_id'  => Channel::where('name', 'Web')->firstOrFail()->id,
+            'user_id'     => User::where('email', 'user@demo.com')->where('brand_id', Brand::where('name', 'Brand Demo')->firstOrFail()->id)->firstOrFail()->id,
+            'status_id'   => Status::where('name', 'Awaiting Reply')->firstOrFail()->id,
+            'priority_id' => Priority::where('name', 'Low')->firstOrFail()->id,
+            'sla_plan_id' => null,
+            'subject'     => 'Moving our license to a new server',
+            'due_time'    => null,
+            'internal'    => 0,
+            'locked'      => 0,
+            'has_draft'   => 0,
+            'last_reply_time' => $time - 4200,
+            'created_at'  => $time - 18000,
+            'updated_at'  => $time - 4200,
+        ]);
+
         // Insert messages
         DB::table('ticket_message')->insert([
             [
@@ -444,6 +464,36 @@ class TicketSeeder extends Seeder
                 'created_at'  => $time - 1200,
                 'updated_at'  => $time - 1200
             ],
+            [
+                'ticket_id'   => $ticket8,
+                'channel_id'  => Channel::where('name', 'Web')->firstOrFail()->id,
+                'user_id'     => User::where('email', 'user@demo.com')->where('brand_id', Brand::where('name', 'Brand Demo')->firstOrFail()->id)->firstOrFail()->id,
+                'user_name'   => User::where('email', 'user@demo.com')->where('brand_id', Brand::where('name', 'Brand Demo')->firstOrFail()->id)->firstOrFail()->formatted_name,
+                'user_ip_address' => inet_pton('81.8.12.192'),
+                'by'          => 1,
+                'type'        => 0,
+                'excerpt'     => 'Hi, We are moving our help desk to a new server next week and changing the domain name',
+                'text'        => $text = 'Hi,<br /><br />We are moving our help desk to a new server next week and changing the domain name at the same time. What do we need to do so our license works on the new server?<br /><br />Patrick',
+                'purified_text' => $text,
+                'is_draft'    => 0,
+                'created_at'  => $time - 18000,
+                'updated_at'  => $time - 18000
+            ],
+            [
+                'ticket_id'   => $ticket8,
+                'channel_id'  => Channel::where('name', 'Web')->firstOrFail()->id,
+                'user_id'     => User::operator()->firstOrFail()->id,
+                'user_name'   => User::operator()->firstOrFail()->formatted_name,
+                'user_ip_address' => inet_pton('81.8.12.192'),
+                'by'          => 0,
+                'type'        => 0,
+                'excerpt'     => 'Hi Patrick, You can reissue your license from the Licenses section of the client area',
+                'text'        => $text = 'Hi Patrick,<br /><br />You can reissue your license from the Licenses section of the client area, which allows it to be activated on the new server and domain. Once you have moved, log in to the new installation and the license will validate automatically. Let us know if you run in to any trouble.<br /><br />-----<br />Best Regards,<br /><br />John Doe<br /><strong>Demo</strong>',
+                'purified_text' => $text,
+                'is_draft'    => 0,
+                'created_at'  => $time - 4200,
+                'updated_at'  => $time - 4200
+            ],
         ]);
 
         // Insert custom field values
@@ -591,6 +641,19 @@ class TicketSeeder extends Seeder
                 'ip'            => inet_pton('81.8.12.192'),
                 'created_at'    => $time - 14400,
                 'updated_at'    => $time - 14400
+            ],
+            [
+                'type'          => 2,
+                'rel_name'      => '6410385',
+                'rel_id'        => $ticket8,
+                'rel_route'     => 'ticket.operator.ticket.show',
+                'section'       => 'ticket.ticket',
+                'user_id'       => User::where('email', 'user@demo.com')->where('brand_id', Brand::where('name', 'Brand Demo')->firstOrFail()->id)->firstOrFail()->id,
+                'user_name'     => User::where('email', 'user@demo.com')->where('brand_id', Brand::where('name', 'Brand Demo')->firstOrFail()->id)->firstOrFail()->formatted_name,
+                'event_name'    => 'ticket_opened',
+                'ip'            => inet_pton('81.8.12.192'),
+                'created_at'    => $time - 18000,
+                'updated_at'    => $time - 18000
             ],
         ]);
 
@@ -744,6 +807,25 @@ class TicketSeeder extends Seeder
             'ip'            => inet_pton('81.8.12.192'),
             'created_at'    => $time - 6795,
             'updated_at'    => $time - 6795
+        ]);
+
+        // Ticket 8 - status changed with the operator reply.
+        $addEventWithTimelineEntry([
+            'type'          => 1,
+            'rel_name'      => '6410385',
+            'rel_id'        => $ticket8,
+            'rel_route'     => 'ticket.operator.ticket.show',
+            'section'       => 'ticket.ticket',
+            'user_id'       => User::operator()->firstOrFail()->id,
+            'user_name'     => User::operator()->firstOrFail()->formatted_name,
+            'event_name'    => 'ticket_status_updated',
+            'extra'         => json_encode([
+                'old_value' => $statusValue('Open'),
+                'new_value' => $statusValue('Awaiting Reply'),
+            ]),
+            'ip'            => inet_pton('81.8.12.192'),
+            'created_at'    => $time - 4195,
+            'updated_at'    => $time - 4195
         ]);
     }
 }
