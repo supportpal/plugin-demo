@@ -192,6 +192,26 @@ class TicketSeeder extends Seeder
             'updated_at'  => $time - 4200,
         ]);
 
+        $ticket9 = DB::table('ticket')->insertGetId([
+            'number'      => '2290647',
+            'department_id' => Department::where('name', 'Bugs')->firstOrFail()->id,
+            'department_email_id' => DepartmentEmail::where('address', 'support@acmeltd.com')->firstOrFail()->id,
+            'brand_id'    => Brand::where('name', 'SupportPal')->firstOrFail()->id,
+            'channel_id'  => Channel::where('name', 'Email')->firstOrFail()->id,
+            'user_id'     => User::where('email', 'joe@bloggs.corp')->firstOrFail()->id,
+            'status_id'   => Status::where('name', 'Open')->firstOrFail()->id,
+            'priority_id' => Priority::where('name', 'High')->firstOrFail()->id,
+            'sla_plan_id' => SlaPlan::where('name', 'Technical Support')->firstOrFail()->id,
+            'subject'     => 'Error when uploading large attachments',
+            'due_time'    => $time + 25200,
+            'internal'    => 0,
+            'locked'      => 0,
+            'has_draft'   => 0,
+            'last_reply_time' => $time - 900,
+            'created_at'  => $time - 900,
+            'updated_at'  => $time - 900,
+        ]);
+
         // Insert messages
         DB::table('ticket_message')->insert([
             [
@@ -494,6 +514,21 @@ class TicketSeeder extends Seeder
                 'created_at'  => $time - 4200,
                 'updated_at'  => $time - 4200
             ],
+            [
+                'ticket_id'   => $ticket9,
+                'channel_id'  => Channel::where('name', 'Email')->firstOrFail()->id,
+                'user_id'     => User::where('email', 'joe@bloggs.corp')->firstOrFail()->id,
+                'user_name'   => User::where('email', 'joe@bloggs.corp')->firstOrFail()->formatted_name,
+                'user_ip_address' => inet_pton('81.8.12.192'),
+                'by'          => 1,
+                'type'        => 0,
+                'excerpt'     => 'Hi, Whenever I try to attach a file larger than about 5MB to a reply',
+                'text'        => $text = 'Hi,<br /><br />Whenever I try to attach a file larger than about 5MB to a reply, the upload stops part way through and I get an error saying the file could not be uploaded. Smaller files work fine. Is there a limit I need to change somewhere?<br /><br />Thanks,<br />Joe',
+                'purified_text' => $text,
+                'is_draft'    => 0,
+                'created_at'  => $time - 900,
+                'updated_at'  => $time - 900
+            ],
         ]);
 
         // Insert custom field values
@@ -537,6 +572,7 @@ class TicketSeeder extends Seeder
         // Assign tags to tickets
         DB::table('ticket_tag_membership')->insert([
             [ 'ticket_id' => $ticket1, 'tag_id' => Tag::where('name', 'Bug')->firstOrFail()->id ],
+            [ 'ticket_id' => $ticket9, 'tag_id' => Tag::where('name', 'Bug')->firstOrFail()->id ],
             [ 'ticket_id' => $ticket3, 'tag_id' => Tag::where('name', 'Custom Work')->firstOrFail()->id ],
             [ 'ticket_id' => $ticket5, 'tag_id' => Tag::where('name', 'Feature Request')->firstOrFail()->id ],
             [ 'ticket_id' => $ticket5, 'tag_id' => Tag::where('name', 'Logged')->firstOrFail()->id ],
@@ -654,6 +690,19 @@ class TicketSeeder extends Seeder
                 'ip'            => inet_pton('81.8.12.192'),
                 'created_at'    => $time - 18000,
                 'updated_at'    => $time - 18000
+            ],
+            [
+                'type'          => 2,
+                'rel_name'      => '2290647',
+                'rel_id'        => $ticket9,
+                'rel_route'     => 'ticket.operator.ticket.show',
+                'section'       => 'ticket.ticket',
+                'user_id'       => User::where('email', 'joe@bloggs.corp')->firstOrFail()->id,
+                'user_name'     => User::where('email', 'joe@bloggs.corp')->firstOrFail()->formatted_name,
+                'event_name'    => 'ticket_opened',
+                'ip'            => inet_pton('81.8.12.192'),
+                'created_at'    => $time - 900,
+                'updated_at'    => $time - 900
             ],
         ]);
 
