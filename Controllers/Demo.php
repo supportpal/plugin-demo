@@ -2,11 +2,14 @@
 
 namespace Addons\Plugins\Demo\Controllers;
 
+use Addons\Channels\Chat\Models\Widget;
 use Addons\Plugins\Demo\Events\Observers\UserObserver;
+use Addons\Plugins\Demo\Events\Observers\WidgetObserver;
 use Addons\Plugins\Demo\Middleware\GeneralSettings;
 use App\Modules\Core\Controllers\Plugins\Plugin;
 use App\Modules\User\Models\User;
 
+use function class_exists;
 use function session;
 use function view;
 
@@ -29,6 +32,10 @@ class Demo extends Plugin
         $this->setLoginCredentials();
         $this->setDemoNotice();
         User::observe(UserObserver::class);
+
+        if (class_exists(Widget::class)) {
+            Widget::observe(WidgetObserver::class);
+        }
 
         $this->addMiddlewareToRoute('core.operator.generalsetting.update', GeneralSettings::class);
     }

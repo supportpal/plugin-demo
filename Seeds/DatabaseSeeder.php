@@ -3,6 +3,8 @@
 namespace Addons\Plugins\Demo\Seeds;
 
 use Addons\Plugins\Demo\Controllers\Demo;
+use Addons\Plugins\Demo\Seeds\Chat\TicketSeeder as ChatTicketSeeder;
+use Addons\Plugins\Demo\Seeds\Chat\WidgetSeeder as ChatWidgetSeeder;
 use Addons\Plugins\Demo\Seeds\Core\ApiTokenSeeder;
 use Addons\Plugins\Demo\Seeds\Core\BrandSeeder;
 use Addons\Plugins\Demo\Seeds\Core\EmailTemplateSeeder;
@@ -37,6 +39,7 @@ use Addons\Plugins\Demo\Seeds\Users\UserSeeder;
 use Addons\Plugins\Demo\Seeds\Widgets\Notes;
 use Addons\Plugins\Demo\Seeds\Widgets\Todo;
 use App\Modules\Core\Controllers\Database\Seed\Seeder;
+use App\Modules\Ticket\Models\Channel;
 use App\Modules\User\Models\Permission;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
@@ -94,6 +97,12 @@ class DatabaseSeeder extends Seeder
         $this->call(FeedbackSeeder::class);
         $this->call(CannedResponseSeeder::class);
         $this->call(HolidaySeeder::class);
+
+        // Seed chat content, if the channel is installed.
+        if (Channel::where('name', 'Chat')->where('enabled', 1)->exists()) {
+            $this->call(ChatWidgetSeeder::class);
+            $this->call(ChatTicketSeeder::class);
+        }
 
         // Delete the PHP Information and License Information permissions so that the pages cannot be viewed.
         Permission::where('name', 'phpinfo')->delete();
