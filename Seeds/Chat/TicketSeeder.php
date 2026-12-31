@@ -117,7 +117,7 @@ class TicketSeeder extends Seeder
             'user_name'   => $barry->formatted_name,
             'by'          => 1,
             'excerpt'     => 'Do you offer a discount for charities?',
-            'text'        => '<p>Do you offer a discount for charities?</p>',
+            'text'        => '<div class="sp-editor-content"><p>Do you offer a discount for charities?</p></div>',
             'created_at'  => $time - 780
         ]);
 
@@ -128,7 +128,7 @@ class TicketSeeder extends Seeder
             'user_name'   => $operator->formatted_name,
             'by'          => 0,
             'excerpt'     => 'Hi Barry, we do! Registered charities and non-profits get 20% off any license.',
-            'text'        => '<p>Hi Barry, we do! Registered charities and non-profits get 20% off any license. Which plan were you looking at?</p>',
+            'text'        => '<div class="sp-editor-content"><p>Hi Barry, we do! Registered charities and non-profits get 20% off any license. Which plan were you looking at?</p></div>',
             'created_at'  => $time - 660
         ]);
 
@@ -139,7 +139,7 @@ class TicketSeeder extends Seeder
             'user_name'   => $barry->formatted_name,
             'by'          => 1,
             'excerpt'     => 'That\'s great. We have five operators so probably the monthly plan',
-            'text'        => '<p>That\'s great. We have five operators so probably the monthly plan, what do you need from us to apply the discount?</p>',
+            'text'        => '<div class="sp-editor-content"><p>That\'s great. We have five operators so probably the monthly plan, what do you need from us to apply the discount?</p></div>',
             'created_at'  => $time - 300
         ]);
 
@@ -150,7 +150,7 @@ class TicketSeeder extends Seeder
             'user_name'   => $patrick->formatted_name,
             'by'          => 1,
             'excerpt'     => 'How do I change the logo shown on the help desk?',
-            'text'        => '<p>How do I change the logo shown on the help desk?</p>',
+            'text'        => '<div class="sp-editor-content"><p>How do I change the logo shown on the help desk?</p></div>',
             'created_at'  => $time - 21600
         ]);
 
@@ -161,7 +161,7 @@ class TicketSeeder extends Seeder
             'user_name'   => $operator->formatted_name,
             'by'          => 0,
             'excerpt'     => 'Hi Patrick, you can upload a new logo in the operator panel under Settings',
-            'text'        => '<p>Hi Patrick, you can upload a new logo in the operator panel under Settings -> Core -> Brands. Edit your brand and you\'ll find the logo options on the Website tab.</p>',
+            'text'        => '<div class="sp-editor-content"><p>Hi Patrick, you can upload a new logo in the operator panel under Settings -> Core -> Brands. Edit your brand and you\'ll find the logo options on the Website tab.</p></div>',
             'created_at'  => $time - 21300
         ]);
 
@@ -172,7 +172,7 @@ class TicketSeeder extends Seeder
             'user_name'   => $patrick->formatted_name,
             'by'          => 1,
             'excerpt'     => 'Found it, thanks for the quick reply!',
-            'text'        => '<p>Found it, thanks for the quick reply!</p>',
+            'text'        => '<div class="sp-editor-content"><p>Found it, thanks for the quick reply!</p></div>',
             'created_at'  => $time - 21000
         ]);
 
