@@ -5,6 +5,7 @@ namespace Addons\Plugins\Demo\Controllers;
 use Addons\Channels\Chat\Models\Widget;
 use Addons\Plugins\Demo\Events\Observers\UserObserver;
 use Addons\Plugins\Demo\Events\Observers\WidgetObserver;
+use Addons\Plugins\Demo\Listeners\ChatWidget;
 use Addons\Plugins\Demo\Middleware\GeneralSettings;
 use App\Modules\Core\Controllers\Plugins\Plugin;
 use App\Modules\User\Models\User;
@@ -35,6 +36,7 @@ class Demo extends Plugin
 
         if (class_exists(Widget::class)) {
             Widget::observe(WidgetObserver::class);
+            $this->setChatWidget();
         }
 
         $this->addMiddlewareToRoute('core.operator.generalsetting.update', GeneralSettings::class);
@@ -98,6 +100,16 @@ class Demo extends Plugin
                 return "<script>$('input[name=password]').val('demo');</script>";
             });
         });
+    }
+
+    /**
+     * Embed the seeded chat widget in the frontend of its brand.
+     *
+     * @return void
+     */
+    protected function setChatWidget()
+    {
+        view()->composer('frontend.*.index', ChatWidget::class);
     }
 
     /**
