@@ -6,10 +6,15 @@ use Addons\Channels\Chat\Models\Widget;
 use Addons\Plugins\Demo\Events\Observers\UserObserver;
 use Addons\Plugins\Demo\Events\Observers\WidgetObserver;
 use Addons\Plugins\Demo\Middleware\GeneralSettings;
+use Addons\Plugins\Demo\Seeds\Chat\WidgetSeeder;
 use App\Modules\Core\Controllers\Plugins\Plugin;
 use App\Modules\User\Models\User;
+use Illuminate\Support\Facades\Route;
 
 use function class_exists;
+use function current_brand;
+use function e;
+use function route;
 use function session;
 use function view;
 
@@ -35,6 +40,7 @@ class Demo extends Plugin
 
         if (class_exists(Widget::class)) {
             Widget::observe(WidgetObserver::class);
+            $this->setChatWidget();
         }
 
         $this->addMiddlewareToRoute('core.operator.generalsetting.update', GeneralSettings::class);
@@ -96,6 +102,42 @@ class Demo extends Plugin
         view()->composer('frontend.*.index', function () {
             view()->hook('frontend.body_end', function () {
                 return "<script>$('input[name=password]').val('demo');</script>";
+            });
+        });
+    }
+
+    /**
+     * Embed the seeded chat widget in the frontend of its brand.
+     *
+     * @return void
+     */
+    protected function setChatWidget()
+    {
+        view()->composer('frontend.*.index', function () {
+            if (! Route::has('ticket.channel.chat.js')) {
+                return;
+            }
+
+            $widget = Widget::where('hash', WidgetSeeder::HASH)->first();
+            if ($widget === null || $widget->brand_id !== current_brand()) {
+                return;
+            }
+
+            view()->hook('frontend.body_end', function () use ($widget) {
+                $baseUrl = e(route('ticket.channel.chat.base'));
+                $assetUrl = e(route('ticket.channel.chat.js'));
+
+                return <<<END
+<script>
+    window.supportpalAsyncInit = function () {
+        SupportPal.init({
+            baseURL: "{$baseUrl}",
+            hash: "{$widget->hash}"
+        });
+    };
+</script>
+<script async src="{$assetUrl}"></script>
+END;
             });
         });
     }

@@ -15,7 +15,7 @@ use function time;
 class WidgetSeeder extends Seeder
 {
     /**
-     * Hash of the widget embedded in the demo brand template.
+     * Hash of the widget embedded in the frontend of the demo brand.
      */
     const HASH = 'demoBrandChat';
 
